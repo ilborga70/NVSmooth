@@ -54,7 +54,7 @@ Yes! If you are worried about security, the file has been fully analyzed on Jott
 ### 🔒 Antivirus False Positives
 Since the file was compiled using Win-PS2EXE, any alerts are due to the nature of the compiler wrapper. Don't worry — the code has been reviewed by IT experts and has been found to be completely safe and clean.
 
-🔗 **Check the full safety report here:** [Jotti's Malware Scan Report](https://virusscan.jotti.org/it-IT/filescanjob/j6mdm6hmt9)
+🔗 **Check the full safety report here:** [Jotti's Malware Scan Report](https://virusscan.jotti.org/it-IT/filescanjob/hsphj0hzvr)
 
 <img width="937" height="509" alt="NVSmooth_Jotti_Clean" src="https://github.com/user-attachments/assets/f9224de5-7eb9-44f3-9b94-8a19bf230e95" />
 
