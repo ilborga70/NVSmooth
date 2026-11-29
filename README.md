@@ -30,7 +30,7 @@ It communicates directly with the native driver library (`nvapi64.dll`), so it *
 
 ## How to Use
 
-1. Download the latest release (`NVSmooth_v1.0.zip`) from the **[Releases](../../releases)** section.
+1. Download the latest release (`NVSmooth_v1.1.zip`) from the **[Releases](../../releases)** section.
 2. Extract the archive and close any running games or 3D applications.
 3. Double-click **`NVSmooth.exe`** and accept the Windows User Account Control (UAC) prompt.
 4. Wait for the confirmation message *"Profilo applicato con successo!"* (Profile applied successfully!).
