@@ -28,7 +28,6 @@ It communicates directly with the native driver library (`nvapi64.dll`), so it *
 | **DLSS Overrides (RTX Only)** | `Quality Preset` + `Latest` | Forces the latest driver-level DLSS libraries (SR, RR, FG) in Quality mode to lower GPU load and stabilize frametimes. |
 
 ---
-[NVSmoothPro_v1.5.zip](https://github.com/user-attachments/files/35633393/NVSmoothPro_v1.5.zip)
 
 ## How to Use
 
