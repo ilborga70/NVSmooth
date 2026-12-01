@@ -1,6 +1,6 @@
 # NVSmoothPro
 
-**NVSmoothPro** is a lightweight, standalone Windows utility that applies an optimized global profile to NVIDIA drivers in a single click, designed to eliminate micro-stuttering, stabilize *frametimes*, and improve overall gaming smoothness.
+**NVSmoothPro** is a lightweight, standalone Windows utility that applies an optimized global profile to NVIDIA drivers alongside system-level performance tweaks in a single workflow, designed to eliminate micro-stuttering, stabilize *frametimes*, and improve overall gaming smoothness.
 
 It communicates directly with the native driver library (`nvapi64.dll`), so it **does not require NVIDIA Profile Inspector** or any third-party software to be installed.
 
@@ -15,18 +15,21 @@ It communicates directly with the native driver library (`nvapi64.dll`), so it *
 - **Unified `RESTORE DEFAULT`:** Reverts NVIDIA base profile settings, restores **Balanced** (*Bilanciato*) power with `5%` Core Parking, restores Auto Game Mode and pointer settings, and cleans up saved IFEO high-priority (`CpuPriorityClass = 3`) entries.
 - **Clearer Failure Details:** Added more descriptive error feedback when a system step fails.
 
+---
 
 ## Key Features
 
 * **Zero Dependencies:** Single ready-to-use executable file (`NVSmoothPro.exe`).
 * **Safe & Verifiable:** Executable digitally signed by the author (`Igor Borgacci (ilborga70)`).
+* **Combined Driver & OS Tuning:** Applies 29 NVIDIA DRS settings (28 DWORD parameters + binary block), **Ultimate Performance** power plan with `100%` active cores, **Auto Game Mode**, **1:1 pointer precision** (pointer acceleration disabled), and persistent **High Priority** (`CpuPriorityClass = 3`) for selected game executables.
+* **One-Click Full Rollback:** `RESTORE DEFAULT` reverts the NVIDIA base profile, restores the **Balanced** power scheme (`5%` Core Parking), reverts OS/pointer tweaks, and removes saved IFEO priority entries.
 * **Broad Compatibility:** Works on all NVIDIA GPUs on Windows 10/11 (64-bit). On older cards (e.g., GTX series without DLSS support), the tool automatically applies all compatible optimizations while safely ignoring RTX-only parameters.
 
 ---
 
-## Driver Optimizations Applied
+## Driver & System Optimizations Applied
 
-| Setting | Applied Value | In-Game Benefit |
+| Setting / Feature | Applied Value | In-Game & System Benefit |
 | :--- | :--- | :--- |
 | **Shader Disk Cache Size** | `100 GB` | Prevents continuous shader deletion and recompilation, eliminating *shader compilation stutter*. |
 | **Vertical Sync + Tear Control** | `Force On` + `Adaptive` | Eliminates screen *tearing* when reaching monitor refresh rate and instantly disables V-Sync if FPS drops below the threshold, preventing abrupt framerate halving. |
@@ -35,6 +38,9 @@ It communicates directly with the native driver library (`nvapi64.dll`), so it *
 | **Preferred Refresh Rate** | `Highest Available` | Forces applications to always use the maximum refresh rate supported by your monitor. |
 | **FRL Low Latency** | `On` | Reduces the render queue and keeps input lag to a minimum when hitting the frame rate cap. |
 | **DLSS Overrides (RTX Only)** | `Quality Preset` + `Latest` | Forces the latest driver-level DLSS libraries (SR, RR, FG) in Quality mode to lower GPU load and stabilize frametimes. |
+| **Power Plan & Core Parking** | `Ultimate Performance` + `100%` Min Cores | Activates the *Ultimate Performance* (*Prestazioni eccellenti*) scheme and prevents CPU cores from parking (`100%` active) during `APPLY PROFILE`. |
+| **Auto Game Mode & Pointer** | `Enabled` + `1:1` (`MouseSpeed = 0`) | Enables Windows Auto Game Mode and disables pointer acceleration for consistent raw input. |
+| **Game CPU Priority (IFEO)** | `CpuPriorityClass = 3` (`High`) | Persists High CPU priority for `.exe` targets added via **ADD GAME (.EXE) FOR HIGH PRIORITY**. |
 
 ---
 
@@ -42,27 +48,27 @@ It communicates directly with the native driver library (`nvapi64.dll`), so it *
 
 1. Download the latest release (`NVSmoothPro_v1.5.zip`) from the **[Releases](../../releases)** section.
 2. Extract the archive and close any running games or 3D applications.
-3. Double-click **`NVSmoothPro.exe`** and accept the Windows User Account Control (UAC) prompt.
-4. Wait for the confirmation message *"Profilo applicato con successo!"* (Profile applied successfully!).
+3. Right-click **`NVSmoothPro.exe`** and select **Run as administrator** (accepting the Windows UAC prompt).
+4. Click **APPLY PROFILE** to apply all NVIDIA driver settings, power plan / Core Parking changes, OS tweaks, and saved game priorities in a single sequence, or use **ADD GAME (.EXE) FOR HIGH PRIORITY** to register game executables.
+5. Wait until the progress bar reaches `100%` and displays the completion status.
 
-> **Windows SmartScreen Note:** Because this is an independent executable with a self-signed digital certificate, Windows may display a warning on first launch. Click **"More info"** -> **"Run anyway"** (you can verify the `Igor Borgacci (ilborga70)` digital signature in the file Properties).
+> **Windows SmartScreen Note:** Because this is an independent executable with a digital certificate, Windows may display a warning on first launch. Click **"More info"** -> **"Run anyway"** (you can verify the `Igor Borgacci (ilborga70)` digital signature in the file Properties).
 
 ---
 
 ## Restoring Default Settings
 
-If you ever wish to revert to the standard NVIDIA configuration:
-1. Open the **NVIDIA Control Panel** (right-click on your Desktop).
-2. Go to **Manage 3D settings** -> **Global Settings** tab.
-3. Click the **Restore** button and confirm with **Apply**.
+To revert all changes applied by **NVSmoothPro**:
+1. Run **`NVSmoothPro.exe`** as **Administrator** and click **RESTORE DEFAULT** to reset the NVIDIA base profile, restore the **Balanced** power plan (`5%` Core Parking), revert Auto Game Mode and pointer settings, and remove saved IFEO priority entries.
+2. Optionally, open the **NVIDIA Control Panel** -> **Manage 3D settings** -> **Global Settings** -> **Restore** and click **Apply** to double-check driver defaults.
 
 ---
 
 ### 🔬 Is this file 100% safe?
-Yes! If you are worried about security, the file has been fully analyzed on Jotti's malware scan. The results show 0/13 scanners reporting malware, meaning top antiviruses like Kaspersky, BitDefender, and Avast found absolutely nothing.
+Yes! If you are worried about security, the file has been analyzed on Jotti's malware scan with 0/13 scanners reporting malware, meaning major antivirus engines found no threats.
 
 ### 🔒 Antivirus False Positives
-Since the file was compiled using Win-PS2EXE, any alerts are due to the nature of the compiler wrapper. Don't worry — the code has been reviewed by IT experts and has been found to be completely safe and clean.
+Heuristic alerts on standalone system utilities are typically caused by registry and power-management operations or packer/compiler signatures. You can inspect the source code and verify the file hash or scan report directly.
 
 🔗 **Check the full safety report here:** [Jotti's Malware Scan Report](https://virusscan.jotti.org/it-IT/filescanjob/4socxgq6uk)
 
