@@ -7,6 +7,15 @@ It communicates directly with the native driver library (`nvapi64.dll`), so it *
 <img width="1408" height="768" alt="NVSmooth v1 0" src="https://github.com/user-attachments/assets/48c6dd7d-2cc2-46da-bbfa-d5ec8292bfb8" />
 <img width="1396" height="887" alt="LookAhead Steering Controller NVSmooth" src="https://github.com/user-attachments/assets/d627934e-805c-47b5-83b1-f1b4bb06aa26" />
 
+### What's Changed in NVSmoothPro v1.5
+
+- **Rebranded to NVSmoothPro:** Updated window title, window class (`NVSmoothProWindowClass`), and registry backup path (`HKCU\Software\NVSmoothPro\BackupState`).
+- **Fixed Status Text Overlap:** Bounded status and sub-status text inside dedicated `RectF` areas with `StringTrimmingEllipsisCharacter` and `StringFormatFlagsNoWrap` so long `.exe` names no longer overlap the progress percentage or card border.
+- **Ultimate Performance & Core Parking (100%):** Locates or duplicates the **Ultimate Performance** (*Prestazioni eccellenti*) power plan from `HKLM\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes`, sets minimum unparked cores to `100%`, and activates the plan during `APPLY PROFILE`.
+- **Unified `RESTORE DEFAULT`:** Reverts NVIDIA base profile settings, restores **Balanced** (*Bilanciato*) power with `5%` Core Parking, restores Auto Game Mode and pointer settings, and cleans up saved IFEO high-priority (`CpuPriorityClass = 3`) entries.
+- **Clearer Failure Details:** Added more descriptive error feedback when a system step fails.
+
+
 ## Key Features
 
 * **Zero Dependencies:** Single ready-to-use executable file (`NVSmoothPro.exe`).
